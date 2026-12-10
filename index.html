@@ -12,7 +12,7 @@
    IDEA: an engineering datasheet for one person
    PICTURE: data sources flowing through lineage into an approval gate
    COLOUR and TYPE: white, ink, one cobalt accent; Space Grotesk + Inter
-   LAYOUT: one centred column, intro with diagram, then projects, writing, footer */
+   LAYOUT: one centred column, intro with diagram, then footer */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#121212,#e8eaf2);--mute:light-dark(#5b6170,#9aa1b5);--line:light-dark(#e3e6ee,#1f2438);--acc:light-dark(#1240e0,#7d9bff);--zone:light-dark(#eef2ff,#121a33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -22,14 +22,10 @@ a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4p
 .wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,20px)}
 header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:28px 0}
 .brand{font:600 18px 'Space Grotesk',sans-serif;color:var(--ink);text-decoration:none}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 0}
-nav a:hover{color:var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;align-items:center;padding:40px 0 56px;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;align-items:center;padding:40px 0 56px}
 .who{display:flex;align-items:center;gap:16px;margin-bottom:20px}
 .av{width:64px;height:64px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font:600 22px 'Space Grotesk',sans-serif;flex:none;object-fit:cover}
 h1{font:600 44px/1.05 'Space Grotesk',sans-serif;margin:0;text-wrap:balance}
-h2{font:600 22px/1.2 'Space Grotesk',sans-serif;margin:0 0 20px}
 .lead{font-size:18px;margin:0 0 24px;max-width:34em}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
 .links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px}
@@ -38,26 +34,17 @@ h2{font:600 22px/1.2 'Space Grotesk',sans-serif;margin:0 0 20px}
 .fig{background:var(--zone);border-radius:16px;padding:18px}
 .fig svg{display:block;width:100%;height:auto}
 .fig p{margin:10px 0 0;font-size:13px;color:var(--mute);text-align:center}
-section{padding:48px 0;border-bottom:1px solid var(--line)}
-.proj{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.proj li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
-.proj li:first-child{border-top:0}
-.proj b{font:600 17px 'Space Grotesk',sans-serif}
-.proj p{margin:0}
-.tag{display:inline-block;font-size:13px;color:var(--mute);margin-top:2px}
-.empty{color:var(--mute);margin:0}
 footer{padding:32px 0 48px;color:var(--mute);font-size:14px}
 @keyframes flow{to{stroke-dashoffset:-20}}
 .f{stroke-dasharray:4 6;animation:flow 1.6s linear infinite}
 @media(prefers-reduced-motion:reduce){.f{animation:none}}
-@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}h1{font-size:36px}.fig{max-width:320px}.proj li{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}h1{font-size:36px}.fig{max-width:320px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <a class="brand" href="#">Tu Tran</a>
-  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#writing">Writing</a></nav>
 </header>
 
 <main>
@@ -90,20 +77,6 @@ footer{padding:32px 0 48px;color:var(--mute);font-size:14px}
   </div>
 </div>
 
-<section id="projects">
-  <h2>Projects</h2>
-  <ul class="proj">
-    <li><div><b><a href="https://github.com/noerith-hq">NOERITH</a></b><br><span class="tag">Company</span></div>
-      <p>An AI data platform: data pipelines, lineage you can follow, and AI agents whose actions are approved before they run.</p></li>
-    <li><div><b><a href="https://github.com/noerith-hq/RepoRadar">RepoRadar</a></b><br><span class="tag">Open source · MIT</span></div>
-      <p>Takes a daily snapshot of stars on trending GitHub repos, so you can see which ones are really growing.</p></li>
-  </ul>
-</section>
-
-<section id="writing">
-  <h2>Writing</h2>
-  <p class="empty">Notes on building with data and AI agents. First post coming soon.</p>
-</section>
 </main>
 
 <footer>© <span id="y">2026</span> Tu Tran</footer>
