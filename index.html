@@ -8,79 +8,79 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, short, a builder's notebook page
-   IDEA: an engineering datasheet for one person
-   PICTURE: data sources flowing through lineage into an approval gate
+/* VOICE: calm, short, a builder's card
+   IDEA: a one-page profile card with the platform flow under it
+   PICTURE: data -> ontology -> apps and agents -> a person approves
    COLOUR and TYPE: white, ink, one cobalt accent; Space Grotesk + Inter
-   LAYOUT: one centred column, intro with diagram, then footer */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#121212,#e8eaf2);--mute:light-dark(#5b6170,#9aa1b5);--line:light-dark(#e3e6ee,#1f2438);--acc:light-dark(#1240e0,#7d9bff);--zone:light-dark(#eef2ff,#121a33)}
+   LAYOUT: one centred column, vertically centred, diagram full column width */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#121212,#e8eaf2);--mute:light-dark(#5b6170,#9aa1b5);--line:light-dark(#e3e6ee,#1f2438);--acc:light-dark(#1240e0,#7d9bff);--soft:light-dark(#c9d5ff,#2a3a78);--zone:light-dark(#f3f6ff,#111831)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--acc);text-decoration-thickness:1px;text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
-.wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,20px)}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:28px 0}
-.brand{font:600 18px 'Space Grotesk',sans-serif;color:var(--ink);text-decoration:none}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;align-items:center;padding:40px 0 56px}
-.who{display:flex;align-items:center;gap:16px;margin-bottom:20px}
-.av{width:64px;height:64px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font:600 22px 'Space Grotesk',sans-serif;flex:none;object-fit:cover}
-h1{font:600 44px/1.05 'Space Grotesk',sans-serif;margin:0;text-wrap:balance}
-.lead{font-size:18px;margin:0 0 24px;max-width:34em}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:999px}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(40px,8vh,96px) max(5vw,20px) 32px}
+.card{width:100%;max-width:680px;text-align:center}
+.av{display:block;margin:0 auto 20px;width:104px;height:104px;border-radius:50%;object-fit:cover;background:var(--acc);box-shadow:0 0 0 6px var(--zone)}
+h1{font:600 44px/1.05 'Space Grotesk',sans-serif;margin:0 0 8px}
+.role{margin:0 0 22px;color:var(--mute);font-size:16px}
+.lead{font-size:18px;margin:0 auto 28px;max-width:36em;text-wrap:pretty}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 48px;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px}
 .links a:hover{border-color:var(--acc)}
 .links svg{width:18px;height:18px;fill:currentColor}
-.fig{background:var(--zone);border-radius:16px;padding:18px}
+.fig{margin:0;background:var(--zone);border-radius:20px;padding:24px 20px 18px}
 .fig svg{display:block;width:100%;height:auto}
-.fig p{margin:10px 0 0;font-size:13px;color:var(--mute);text-align:center}
-footer{padding:32px 0 48px;color:var(--mute);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.3}
+.steps b{display:block;font:600 15px 'Space Grotesk',sans-serif;color:var(--ink)}
+.steps span{color:var(--mute);font-size:13px}
+footer{text-align:center;padding:24px 20px 36px;color:var(--mute);font-size:14px}
 @keyframes flow{to{stroke-dashoffset:-20}}
 .f{stroke-dasharray:4 6;animation:flow 1.6s linear infinite}
 @media(prefers-reduced-motion:reduce){.f{animation:none}}
-@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}h1{font-size:36px}.fig{max-width:320px}}
+@media(max-width:600px){h1{font-size:36px}.lead{font-size:17px}.fig{padding:18px 12px 14px}.steps span{display:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <a class="brand" href="#">Tu Tran</a>
-</header>
-
 <main>
-<div class="hero">
-  <div>
-    <div class="who"><img class="av" src="https://avatars.githubusercontent.com/u/14868455?s=192" alt="" width="64" height="64"><h1>Tu Tran</h1></div>
-    <p class="lead">Founder of NOERITH, an AI data platform. It connects a company's data into one ontology, where people and AI agents build applications and take action, with lineage, access rules and human approval built in. Ready-made use cases install from a marketplace.</p>
-    <ul class="links">
-      <li><a href="https://github.com/TuTN6"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1.1-2.7-1.1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 16 8c0-4.4-3.6-8-8-8z"/></svg>GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/tu-tran-architect"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 0H2.4A2.4 2.4 0 0 0 0 2.4v11.2A2.4 2.4 0 0 0 2.4 16h11.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 13.6 0zM4.9 13.4H2.6V6.1h2.3v7.3zM3.7 5.1a1.3 1.3 0 1 1 0-2.7 1.3 1.3 0 0 1 0 2.7zm9.7 8.3h-2.3V9.9c0-.9 0-2-1.2-2s-1.4.9-1.4 1.9v3.6H6.2V6.1h2.2v1h.1c.3-.6 1.1-1.2 2.2-1.2 2.4 0 2.8 1.6 2.8 3.6v3.9z"/></svg>LinkedIn</a></li>
-    </ul>
-  </div>
-  <div class="fig">
-    <svg viewBox="0 0 240 150" role="img" aria-label="Three data sources flow into one table, then through an approval gate">
-      <g fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round">
-        <path class="f" d="M34 28 C70 28 70 75 104 75"/>
-        <path class="f" d="M34 75 H104"/>
-        <path class="f" d="M34 122 C70 122 70 75 104 75"/>
-        <path class="f" d="M140 75 H178"/>
+<div class="card">
+  <img class="av" src="https://avatars.githubusercontent.com/u/14868455?s=208" alt="" width="104" height="104">
+  <h1>Tu Tran</h1>
+  <p class="role">Founder of NOERITH</p>
+  <p class="lead">NOERITH is an AI data platform. It connects a company's data into one ontology, where people and AI agents build applications and take action, with lineage, access rules and human approval built in.</p>
+  <ul class="links">
+    <li><a href="https://github.com/TuTN6"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1.1-2.7-1.1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 16 8c0-4.4-3.6-8-8-8z"/></svg>GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/tu-tran-architect"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.1C0 .5.5 0 1.2 0h13.6c.7 0 1.2.5 1.2 1.1v13.8c0 .6-.5 1.1-1.2 1.1H1.2C.5 16 0 15.5 0 14.9zm4.9 12.3V6.2H2.5v7.2zM3.7 5.2c.8 0 1.4-.6 1.4-1.3 0-.8-.5-1.3-1.4-1.3-.8 0-1.4.6-1.4 1.3 0 .7.5 1.3 1.4 1.3zm4.9 8.2v-4c0-.2 0-.4.1-.6.2-.4.6-.9 1.3-.9.9 0 1.2.7 1.2 1.7v3.8h2.4V9.3c0-2.2-1.2-3.2-2.7-3.2-1.3 0-1.8.7-2.2 1.2V6.2H6.3c0 .7 0 7.2 0 7.2z"/></svg>LinkedIn</a></li>
+  </ul>
+  <figure class="fig">
+    <svg viewBox="0 0 640 150" role="img" aria-label="Data sources flow into an ontology of linked objects, then into applications and AI agents, and end with a person approving the action">
+      <g fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round">
+        <path class="f" d="M90 30 C130 30 140 75 180 75"/>
+        <path class="f" d="M90 75 H180"/>
+        <path class="f" d="M90 120 C130 120 140 75 180 75"/>
+        <path class="f" d="M300 75 H360"/>
+        <path class="f" d="M460 75 H520"/>
       </g>
-      <g fill="var(--bg)" stroke="var(--acc)" stroke-width="2">
-        <circle cx="26" cy="28" r="8"/><circle cx="26" cy="75" r="8"/><circle cx="26" cy="122" r="8"/>
-        <rect x="104" y="58" width="36" height="34" rx="6"/>
+      <g fill="var(--bg)" stroke="var(--acc)" stroke-width="2.5">
+        <circle cx="80" cy="30" r="10"/><circle cx="80" cy="75" r="10"/><circle cx="80" cy="120" r="10"/>
+        <rect x="180" y="15" width="120" height="120" rx="22"/>
       </g>
-      <g stroke="var(--acc)" stroke-width="1.5" opacity=".6"><path d="M110 69h24M110 75h24M110 81h24"/></g>
-      <circle cx="200" cy="75" r="22" fill="var(--acc)"/>
-      <path d="M190 75l7 7 13-14" fill="none" stroke="var(--bg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="none" stroke="var(--acc)" stroke-width="2"><path d="M212 48 L266 42 L272 100 L220 106 Z M212 48 L272 100"/></g>
+      <g fill="var(--soft)" stroke="var(--acc)" stroke-width="2.5"><circle cx="212" cy="48" r="10"/><circle cx="266" cy="42" r="10"/><circle cx="272" cy="100" r="10"/><circle cx="220" cy="106" r="10"/></g>
+      <g fill="var(--bg)" stroke="var(--acc)" stroke-width="2.5"><rect x="360" y="28" width="100" height="40" rx="8"/><rect x="360" y="82" width="100" height="40" rx="8"/></g>
+      <g stroke="var(--acc)" stroke-width="2" opacity=".55"><path d="M360 40h100M360 94h100M372 54h44M372 108h60"/></g>
+      <circle cx="560" cy="75" r="36" fill="var(--acc)"/>
+      <path d="M544 76l11 11 22-24" fill="none" stroke="var(--bg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <p>Data, lineage, then a person approves.</p>
-  </div>
+    <ol class="steps">
+      <li><b>Data</b><span>every source, traced</span></li>
+      <li><b>Ontology</b><span>the business as objects</span></li>
+      <li><b>Apps and agents</b><span>shared on a marketplace</span></li>
+      <li><b>Approved</b><span>a person signs off</span></li>
+    </ol>
+  </figure>
 </div>
-
 </main>
-
 <footer>© <span id="y">2026</span> Tu Tran</footer>
-</div>
 <script>{document.getElementById('y').textContent=new Date().getFullYear()}</script>
 </body>
 </html>
